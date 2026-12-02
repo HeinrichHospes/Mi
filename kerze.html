@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was braucht die Kerze?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, Klasse 7, iPad
+   IDEA a lab notebook page: each task is a numbered station of the candle experiment
+   PICTURE the real setup drawn large: beaker over candle, syringe and tube; candles react to answers
+   COLOUR white ground, flame orange leads, oxygen blue + nitrogen slate as gas colours
+   TYPE Lexend display + Atkinson Hyperlegible text
+   LAYOUT title + setup drawing side by side on laptop, stacked on phone; stations as full-width bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#15171c,#eef1f5);--mut:light-dark(#555c66,#a9b1bc);--card:light-dark(#f4f6f8,#1b212a);--line:light-dark(#d9dee5,#2c3440);--fl:#f26b1d;--o2:light-dark(#1f6feb,#5b9bff);--n2:light-dark(#6b7b92,#8fa0b8);--oth:light-dark(#d6457a,#f0729f);--ok:light-dark(#0a8a5f,#3cc98f);--bad:light-dark(#c62828,#ff6b6b);--band:light-dark(#fff3ea,#1d1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);display:flex;gap:12px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--fl);color:#fff;display:grid;place-items:center;font-size:20px}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--band)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{color:var(--mut);margin:14px 0 0;max-width:34em}
+.setup{width:100%;height:auto;max-height:340px}
+.lead{color:var(--mut);margin:10px 0 22px;max-width:44em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+.pie-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center}
+#pie{width:100%;height:auto}
+.sl{margin-bottom:18px}
+.sl label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.sl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+input[type=range]{width:100%;height:44px;accent-color:var(--fl)}
+.rest{font-weight:700;padding:10px 0 4px;border-top:1px solid var(--line)}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--o2);outline-offset:2px}
+button.go{background:var(--fl);border-color:var(--fl);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.fb{font-weight:700;margin:12px 0 0;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.gases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gas{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gas.ok{border-color:var(--ok)}.gas.bad{border-color:var(--bad)}
+.gas h3{margin:0;font-family:Lexend,sans-serif;font-size:19px}
+.mini{width:100%;height:140px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border-width:1px;border-color:var(--line);font-weight:400}
+.opt[aria-pressed=true]{border:2px solid var(--fl);background:color-mix(in srgb,var(--fl) 14%,var(--bg));font-weight:700}
+.hyps{display:flex;flex-direction:column;gap:12px}
+.hyp{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.hyp.ok{border-color:var(--ok)}.hyp.bad{border-color:var(--bad)}
+.hyp q{font-weight:700;font-size:18px;quotes:"„" "“"}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border-width:1px;border-color:var(--line);font-weight:400;padding:8px 12px}
+.seg button[aria-pressed=true]{border:2px solid var(--fl);background:color-mix(in srgb,var(--fl) 14%,var(--bg));font-weight:700}
+.why{grid-column:1/-1;margin:0;color:var(--mut);font-size:16px}
+.why:empty{display:none}
+.gap{font:inherit;font-weight:700;font-size:17px;min-height:44px;padding:6px 10px;border-radius:8px;border:2px solid var(--fl);background:var(--bg);color:var(--ink)}
+.merk{font-size:19px;line-height:2.3}
+.score{font-family:Lexend,sans-serif;font-size:20px}
+@media(max-width:760px){.gases{grid-template-columns:minmax(0,1fr)}.hyp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero,.pie-grid{grid-template-columns:minmax(0,1fr)}.pie-grid svg{max-width:240px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.94,1.06)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap hero">
+  <div>
+    <h1>Was braucht die Kerze zum Brennen?</h1>
+    <p>Letzte Stunde habt ihr Luft, Stickstoff und Sauerstoff mit der Spritze über einen Schlauch unter das Becherglas gespritzt. Hier wertet ihr den Versuch aus. Bearbeitet die vier Stationen der Reihe nach und tippt jeweils auf „Prüfen“.</p>
+    <p class="score" id="score">0 von 4 Stationen geschafft</p>
+  </div>
+  <svg class="setup" viewBox="0 0 420 300" role="img" aria-label="Versuchsaufbau: Kerze unter einem Becherglas, eine Spritze ist über einen Schlauch damit verbunden">
+    <rect x="0" y="262" width="420" height="38" fill="var(--line)"/>
+    <rect x="96" y="70" width="150" height="192" rx="10" fill="color-mix(in srgb,var(--o2) 8%,transparent)" stroke="var(--ink)" stroke-width="4"/>
+    <path d="M100 248h142" stroke="var(--ink)" stroke-width="2" opacity=".25"/>
+    <g stroke="var(--mut)" stroke-width="2"><path d="M222 100h14M222 130h14M222 160h14M222 190h14M222 220h14"/></g>
+    <rect x="152" y="196" width="38" height="66" rx="4" fill="#fbf4e4" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M171 196v-10" stroke="var(--ink)" stroke-width="3"/>
+    <path class="flame" d="M171 150c12 14 14 26 0 36c-14-10-12-22 0-36z" fill="var(--fl)"/>
+    <path class="flame" d="M171 166c5 6 6 12 0 17c-6-5-5-11 0-17z" fill="#ffd23f"/>
+    <path d="M246 254c40 0 40 -10 70 -10" fill="none" stroke="var(--n2)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M226 256h22" stroke="var(--n2)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="316" y="230" width="84" height="28" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="320" y="234" width="46" height="20" fill="color-mix(in srgb,var(--o2) 30%,transparent)"/>
+    <path d="M400 244h14M414 232v24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+    <text x="171" y="54" text-anchor="middle" font-size="15" fill="var(--mut)" font-family="Atkinson Hyperlegible,sans-serif">Becherglas</text>
+    <text x="358" y="218" text-anchor="middle" font-size="15" fill="var(--mut)" font-family="Atkinson Hyperlegible,sans-serif">Spritze</text>
+    <text x="290" y="286" text-anchor="middle" font-size="15" fill="var(--mut)" font-family="Atkinson Hyperlegible,sans-serif">Schlauch</text>
+  </svg>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2><span class="num">1</span>Woraus besteht Luft?</h2>
+  <p class="lead">Stelle mit den Reglern das Kreisdiagramm so ein, wie die Luft zusammengesetzt ist (trockene Luft, Volumenanteile). Der Rest sind „andere Gase“.</p>
+  <div class="panel pie-grid">
+    <svg id="pie" viewBox="0 0 200 200" role="img" aria-label="Kreisdiagramm der Luft"></svg>
+    <div>
+      <div class="sl"><label for="sN"><span><span class="dot" style="background:var(--n2)"></span>Stickstoff</span><output id="oN"></output></label><input type="range" id="sN" min="0" max="100" value="34"></div>
+      <div class="sl"><label for="sO"><span><span class="dot" style="background:var(--o2)"></span>Sauerstoff</span><output id="oO"></output></label><input type="range" id="sO" min="0" max="100" value="33"></div>
+      <div class="rest"><span class="dot" style="background:var(--oth)"></span>andere Gase: <span id="oR"></span></div>
+      <div class="row"><button class="go" id="c1">Prüfen</button></div>
+      <p class="fb" id="f1" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--band)"><div class="wrap">
+  <h2><span class="num">2</span>Was habt ihr beobachtet?</h2>
+  <p class="lead">Ordne jedem Gas aus der Spritze die passende Beobachtung zu.</p>
+  <div class="gases" id="gases"></div>
+  <div class="row"><button class="go" id="c2">Prüfen</button></div>
+  <p class="fb" id="f2" aria-live="polite"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><span class="num">3</span>Welche Hypothese wird gestützt?</h2>
+  <p class="lead">Entscheide für jede Hypothese mit Blick auf eure Beobachtungen: Wird sie gestützt, widerlegt, oder ist sie zu ungenau?</p>
+  <div class="hyps" id="hyps"></div>
+  <div class="row"><button class="go" id="c3">Prüfen</button></div>
+  <p class="fb" id="f3" aria-live="polite"></p>
+</div></section>
+
+<section class="band" style="background:var(--band)"><div class="wrap">
+  <h2><span class="num">4</span>Merksatz</h2>
+  <p class="lead">Vervollständige den Merksatz. Wenn er stimmt, schreibe ihn in dein Heft.</p>
+  <div class="panel merk" id="merk"></div>
+  <div class="row"><button class="go" id="c4">Prüfen</button><button id="reset">Alles zurücksetzen</button></div>
+  <p class="fb" id="f4" aria-live="polite"></p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const done=[false,false,false,false];
+const upd=()=>{const n=done.filter(Boolean).length;$('score').textContent=n===4?'Alle 4 Stationen geschafft!':n+' von 4 Stationen geschafft'};
+const fb=(i,ok,msg)=>{const e=$('f'+i);e.className='fb '+(ok?'ok':'bad');e.textContent=msg};
+
+/* Station 1 */
+const sN=$('sN'),sO=$('sO');
+const arc=(a0,a1,c)=>{if(a1-a0>=359.99)return `<circle cx="100" cy="100" r="92" fill="${c}"/>`;const r=92,p=a=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M100 100L${x0} ${y0}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}Z" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`};
+const pie=()=>{let n=+sN.value,o=+sO.value;if(n+o>100){o=100-n;sO.value=o}const r=100-n-o;$('oN').textContent=n+' %';$('oO').textContent=o+' %';$('oR').textContent=r+' %';const a=n*3.6,b=a+o*3.6;$('pie').innerHTML=(n?arc(0,a,'var(--n2)'):'')+(o?arc(a,b,'var(--o2)'):'')+(r?arc(b,360,'var(--oth)'):'')};
+sN.addEventListener('input',pie);sO.addEventListener('input',()=>{if(+sN.value+ +sO.value>100)sO.value=100-sN.value;pie()});
+$('c1').onclick=()=>{const n=+sN.value,o=+sO.value;
+  if(Math.abs(n-78)<=3&&Math.abs(o-21)<=3){sN.value=78;sO.value=21;pie();done[0]=true;fb(1,true,'Richtig! Luft besteht zu etwa 78 % aus Stickstoff, 21 % aus Sauerstoff und 1 % anderen Gasen (vor allem Argon).')}
+  else{done[0]=false;fb(1,false,n<70?'Noch nicht. Tipp: Etwa vier Fünftel der Luft sind ein einziges Gas, und das ist nicht der Sauerstoff.':'Fast. Tipp: Sauerstoff macht ungefähr ein Fünftel der Luft aus, die anderen Gase nur etwa 1 %.')}
+  upd()};
+pie();
+
+/* Station 2 */
+const obs=['Die Kerze brennt weiter wie vorher.','Die Kerze geht aus.','Die Kerze brennt heller und größer.'];
+const gas=[{id:'Luft',sol:0,c:'var(--mut)'},{id:'Stickstoff',sol:1,c:'var(--n2)'},{id:'Sauerstoff',sol:2,c:'var(--o2)'}];
+const pick=[null,null,null];
+const candle=s=>{const f=s===null?'':s===1?'<path d="M60 70q4-6 0-12" stroke="var(--mut)" stroke-width="2" fill="none" opacity=".7"/><path d="M58 52q6-6 2-14" stroke="var(--mut)" stroke-width="2" fill="none" opacity=".45"/>':s===2?'<path class="flame" d="M60 22c20 22 22 42 0 56c-22-14-20-34 0-56z" fill="var(--fl)"/><path class="flame" d="M60 46c8 9 9 18 0 26c-9-8-8-17 0-26z" fill="#ffd23f"/>':'<path class="flame" d="M60 44c11 12 12 22 0 32c-11-10-10-20 0-32z" fill="var(--fl)"/><path class="flame" d="M60 58c4 5 5 10 0 15c-5-5-4-10 0-15z" fill="#ffd23f"/>';
+  return `<svg class="mini" viewBox="0 0 120 140" aria-hidden="true"><rect x="20" y="14" width="80" height="116" rx="6" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".5"/><rect x="47" y="86" width="26" height="44" rx="3" fill="#fbf4e4" stroke="var(--ink)" stroke-width="2.5"/><path d="M60 86v-8" stroke="var(--ink)" stroke-width="2.5"/>${f}</svg>`};
+const g2=()=>{$('gases').innerHTML=gas.map((g,i)=>`<div class="gas" id="g${i}"><h3><span class="dot" style="background:${g.c}"></span>Spritze mit ${g.id}</h3>${candle(done[1]?g.sol:null)}<div class="opts">${obs.map((o,j)=>`<button class="opt" data-g="${i}" data-o="${j}" aria-pressed="${pick[i]===j}">${o}</button>`).join('')}</div></div>`).join('')};
+$('gases').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;pick[+b.dataset.g]=+b.dataset.o;done[1]=false;g2();upd()});
+$('c2').onclick=()=>{if(pick.includes(null)){fb(2,false,'Wähle zuerst für alle drei Gase eine Beobachtung aus.');return}
+  let r=0;g2();gas.forEach((g,i)=>{const ok=pick[i]===g.sol;if(ok)r++;$('g'+i).classList.add(ok?'ok':'bad')});
+  done[1]=r===3;if(done[1]){g2();gas.forEach((g,i)=>$('g'+i).classList.add('ok'));fb(2,true,'Richtig! Die Kerzen zeigen jetzt, was ihr gesehen habt.')}else fb(2,false,r+' von 3 richtig. Die rot umrandeten Karten stimmen noch nicht.');upd()};
+g2();
+
+/* Station 3 */
+const cats=['gestützt','widerlegt','zu ungenau'];
+const hy=[
+ {t:'Eine Verbrennung benötigt Luft.',s:2,w:'Zu ungenau: Mit Luft brennt die Kerze. Im Stickstoff, dem Hauptbestandteil der Luft, geht sie aber aus. Nicht die ganze Luft ist nötig, sondern nur ein Teil davon.'},
+ {t:'Eine Verbrennung benötigt Sauerstoff.',s:0,w:'Gestützt: Mit Sauerstoff brennt die Kerze sogar besser. Ohne Sauerstoff (nur Stickstoff) geht sie aus.'},
+ {t:'Eine Verbrennung benötigt Stickstoff.',s:1,w:'Widerlegt: Im reinen Stickstoff ist die Kerze ausgegangen. Im reinen Sauerstoff brannte sie ohne Stickstoff weiter.'},
+ {t:'Je mehr Sauerstoff, desto stärker brennt die Kerze.',s:0,w:'Gestützt: In reinem Sauerstoff (100 %) brannte sie heller als in Luft (21 % Sauerstoff).'},
+ {t:'In reinem Stickstoff kann eine Kerze nicht brennen.',s:0,w:'Gestützt: Mit der Stickstoff-Spritze ging die Kerze aus.'},
+ {t:'Jedes Gas sorgt dafür, dass eine Kerze weiterbrennt.',s:1,w:'Widerlegt: Stickstoff ist auch ein Gas, trotzdem ging die Kerze aus.'}];
+const hp=hy.map(()=>null);let shown=false;
+const g3=()=>{$('hyps').innerHTML=hy.map((h,i)=>`<div class="hyp${shown?(hp[i]===h.s?' ok':' bad'):''}"><q>${h.t}</q><div class="seg" role="group" aria-label="Bewertung">${cats.map((c,j)=>`<button data-h="${i}" data-c="${j}" aria-pressed="${hp[i]===j}">${c}</button>`).join('')}</div><p class="why">${shown&&hp[i]===h.s?h.w:''}</p></div>`).join('')};
+$('hyps').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;hp[+b.dataset.h]=+b.dataset.c;shown=false;done[2]=false;g3();upd()});
+$('c3').onclick=()=>{if(hp.includes(null)){fb(3,false,'Bewerte zuerst alle sechs Hypothesen.');return}
+  shown=true;g3();const r=hy.filter((h,i)=>hp[i]===h.s).length;done[2]=r===hy.length;
+  fb(3,done[2],done[2]?'Alles richtig! Lies dir die Begründungen durch.':r+' von '+hy.length+' richtig. Überlege bei den rot umrandeten noch einmal. Denke an die Stickstoff-Spritze.');upd()};
+g3();
+
+/* Station 4 */
+const gaps=[{o:['Luft','Sauerstoff','Stickstoff'],s:1},{o:['78 %','21 %','1 %'],s:1},{o:['heller','genauso','schwächer'],s:0},{o:['geht aus','brennt heller','brennt genauso'],s:0}];
+const txt=['Eine Verbrennung benötigt nicht die ganze Luft, sondern nur den ','. Luft besteht nur zu etwa ',' aus Sauerstoff. In reinem Sauerstoff brennt eine Kerze deshalb ',' als in Luft. In reinem Stickstoff ','.'];
+$('merk').innerHTML=txt.map((t,i)=>t+(gaps[i]?`<select class="gap" id="m${i}" aria-label="Lücke ${i+1}"><option value="">…</option>${gaps[i].o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`:'')).join('');
+$('c4').onclick=()=>{let r=0;gaps.forEach((g,i)=>{const e=$('m'+i),ok=e.value===String(g.s);if(ok)r++;e.style.borderColor=ok?'var(--ok)':'var(--bad)'});done[3]=r===gaps.length;fb(4,done[3],done[3]?'Richtig! Übertrage den Merksatz jetzt in dein Heft.':r+' von '+gaps.length+' Lücken richtig.');upd()};
+$('merk').addEventListener('change',e=>{e.target.style.borderColor='var(--fl)';done[3]=false;upd()});
+
+$('reset').onclick=()=>{sN.value=34;sO.value=33;pie();pick.fill(null);hp.fill(null);shown=false;done.fill(false);g2();g3();gaps.forEach((g,i)=>{$('m'+i).value='';$('m'+i).style.borderColor=''});[1,2,3,4].forEach(i=>{$('f'+i).textContent=''});upd();scrollTo({top:0,behavior:'smooth'})};
+}
+</script>
+</body>
+</html>
